@@ -1,0 +1,6 @@
+{
+  "name": "Meditations Greek Telegram Bot",
+  "description": "Multi-user Telegram bot delivering random Ancient Greek passages from Marcus Aurelius' Meditations (Leopold 1908, Perseus Digital Library) via Cloudflare Workers, Hono, grammY, and D1.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

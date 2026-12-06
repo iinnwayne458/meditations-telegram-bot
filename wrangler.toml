@@ -1,0 +1,15 @@
+name = "meditations-greek-bot"
+main = "src/worker.ts"
+compatibility_date = "2025-05-01"
+
+[vars]
+EXCLUDE_MISSING_WORD = "true"
+EXCLUDE_ELLIPSIS = "true"
+EXCLUDE_OBELUS = "true"
+MIN_CHAPTER_LENGTH = "40"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "meditations-greek-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
