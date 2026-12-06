@@ -97,10 +97,18 @@ function ensureDependencies() {
 
   console.log(`Missing packages (${missing.join(', ')}). Running npm install...`);
   const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const res = runCommand(npmCmd, ['install'], {
+  let res = runCommand(npmCmd, ['install'], {
     stdio: 'inherit',
     shell: process.platform === 'win32',
   });
+
+  if (res.status !== 0) {
+    console.log('Standard npm install failed; retrying with --legacy-peer-deps...');
+    res = runCommand(npmCmd, ['install', '--legacy-peer-deps'], {
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+    });
+  }
 
   if (res.status !== 0) {
     throw new Error('npm install failed. Please check Node.js/npm and internet access.');
