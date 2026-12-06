@@ -13,6 +13,8 @@
     "test": "vitest run",
     "worker:dev": "wrangler dev",
     "worker:deploy": "wrangler deploy",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:ps": "powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1",
     "telegram:setup": "tsx scripts/setup-telegram.ts"
   },
   "dependencies": {
